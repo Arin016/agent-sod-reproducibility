@@ -1,0 +1,74 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+Agents & Load & Compile & Closure & Contexts & Match & Subsume & Engine & Findings & Peak RSS \\
+ & & & & & + scope & + paths & total & (primary) & (MB) \\
+\midrule
+1{,}000 & 21.1\,ms & 5.2\,ms & 1.4\,ms & 8.8\,ms & 8.1\,ms & 0.1\,ms & 24.2\,ms & 30 (17) & 67 \\
+2{,}000 & 45.1\,ms & 10.8\,ms & 2.9\,ms & 18.4\,ms & 15.4\,ms & 0.3\,ms & 49.0\,ms & 82 (58) & 94 \\
+5{,}000 & 204.8\,ms & 27.1\,ms & 8.8\,ms & 45.6\,ms & 35.2\,ms & 0.5\,ms & 130.9\,ms & 205 (144) & 165 \\
+10{,}000 & 479.7\,ms & 54.4\,ms & 19.2\,ms & 145.0\,ms & 65.4\,ms & 0.7\,ms & 296.5\,ms & 262 (183) & 291 \\
+20{,}000 & 1.36\,s & 109.1\,ms & 35.9\,ms & 302.3\,ms & 132.4\,ms & 2.0\,ms & 593.0\,ms & 639 (413) & 533 \\
+50{,}000 & 3.49\,s & 275.0\,ms & 117.3\,ms & 803.8\,ms & 350.6\,ms & 5.8\,ms & 1.56\,s & 1{,}505 (1{,}129) & 1270 \\
+100{,}000 & 7.02\,s & 566.8\,ms & 260.4\,ms & 1.72\,s & 964.0\,ms & 23.9\,ms & 4.33\,s & 3{,}399 (2{,}225) & 2458 \\
+\bottomrule
+\end{tabular}
+\caption{E1: scaling with the number of agents (100 rules, all nine context types; medians of 9 runs). \emph{Engine total} excludes load. Principals, connections and credentials scale with the agent count as in the baseline.}
+\label{tab:e1}
+\end{table}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Experiment & Setting & Engine total & Contexts & Findings & Primary \\
+\midrule
+E2 rules & 10 rules & 190.1\,ms & 52{,}751 & 53 & 42 \\
+ & 25 rules & 199.5\,ms & 52{,}751 & 76 & 62 \\
+ & 50 rules & 237.2\,ms & 52{,}751 & 158 & 112 \\
+ & 100 rules & 285.7\,ms & 52{,}751 & 262 & 183 \\
+ & 200 rules & 594.4\,ms & 52{,}751 & 1{,}267 & 827 \\
+ & 400 rules & 1.39\,s & 52{,}751 & 2{,}700 & 1{,}783 \\
+\addlinespace
+E3 functions & 2 per rule & 319.0\,ms & 52{,}751 & 845 & 513 \\
+ & 3 per rule & 310.0\,ms & 52{,}751 & 42 & 38 \\
+ & 4 per rule & 454.3\,ms & 52{,}751 & 14 & 12 \\
+ & 5 per rule & 546.1\,ms & 52{,}751 & 0 & 0 \\
+\addlinespace
+E4 out-degree & 0.5 (5{,}000 agents) & 137.8\,ms & 26{,}075 & 112 & 80 \\
+ & 1.0 (5{,}000 agents) & 206.2\,ms & 29{,}011 & 2{,}210 & 784 \\
+ & 2.0 (5{,}000 agents) & 10.93\,s & 31{,}708 & 599{,}937 & 88 \\
+ & 4.0 (5{,}000 agents) & 10.85\,s & 33{,}700 & 824{,}259 & 75 \\
+ & 8.0 (5{,}000 agents) & 11.51\,s & 35{,}539 & 1{,}043{,}555 & 75 \\
+\addlinespace
+E5 group size & 2 agents/group & 368.0\,ms & 59{,}766 & 352 & 242 \\
+ & 20 agents/group & 281.1\,ms & 53{,}251 & 260 & 182 \\
+ & 200 agents/group & 289.8\,ms & 51{,}164 & 586 & 379 \\
+ & 2000 agents/group & 319.8\,ms & 51{,}358 & 553 & 357 \\
+\bottomrule
+\end{tabular}
+\caption{E2--E5: sensitivity to one parameter at a time (baseline 10{,}000 agents unless noted; medians).}
+\label{tab:e25}
+\end{table}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Setting & Engine total & Contexts & Candidates & Findings & Primary \\
+\midrule
+10{,}000 agents, five types & 164.6\,ms & 40{,}046 & 29 & 26 & 20 \\
+10{,}000 agents, nine types & 320.2\,ms & 52{,}751 & 277 & 262 & 183 \\
+50{,}000 agents, five types & 1.09\,s & 195{,}941 & 129 & 123 & 100 \\
+50{,}000 agents, nine types & 1.50\,s & 257{,}190 & 1{,}561 & 1{,}505 & 1{,}129 \\
+\midrule
+Vocabulary (10{,}000 agents) & Engine total & & & Findings & Persist \\
+\midrule
+150 operations & 3.58\,s &  &  & 102{,}502 & 970.6\,ms \\
+300 operations & 2.06\,s &  &  & 51{,}783 & 442.1\,ms \\
+600 operations & 1.11\,s &  &  & 25{,}855 & 217.2\,ms \\
+2{,}000 operations & 317.2\,ms &  &  & 262 & 2.6\,ms \\
+\bottomrule
+\end{tabular}
+\caption{E6: cost of the completeness extension: the same rules evaluated in the five earlier context types (with the transitive chain and defined invoker inputs of this specification) and in all nine. E7: lifecycle persistence of a first run (all findings opened, one SQLite transaction); a smaller vocabulary yields more findings.}
+\label{tab:e67}
+\end{table}

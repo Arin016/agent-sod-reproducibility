@@ -1,0 +1,9 @@
+# Deterministic segregation-of-duties evaluation for AI agents
+
+Research artifact by Arin Mallanna Tumbagi accompanying *Deterministic Segregation-of-Duties Evaluation for Microsoft Copilot Studio Agents: A Complete Effective-Access Model*.
+
+- [Manuscript source](paper/agent-sod-report.tex)
+- [Implementation and reproduction commands](refimpl/README.md)
+- [Recorded synthetic benchmark results](refimpl/results/bench.json)
+
+The reference implementation uses Python 3.11+ and the standard library. All workloads in the supplied benchmark are synthetic. The measurements apply to the Python reference implementation.
