@@ -2,7 +2,7 @@
 
 Research artifact by Arin Mallanna Tumbagi accompanying *Deterministic Segregation-of-Duties Evaluation for Microsoft Copilot Studio Agents: A Complete Effective-Access Model*.
 
-- [Read the manuscript PDF](paper/agent-sod-report.pdf)
+- [Read the manuscript PDF](https://arin016.github.io/agent-sod-report.pdf) ([GitHub mirror](paper/agent-sod-report.pdf))
 - [LaTeX source](paper/agent-sod-report.tex)
 - [Implementation and reproduction commands](refimpl/README.md)
 - [Recorded synthetic benchmark results](refimpl/results/bench.json)
